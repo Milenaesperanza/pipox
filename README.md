@@ -401,7 +401,7 @@ El reporte interno del nodo `16 - Auditar Ejecución` incluye origen, intención
 
 La siguiente captura corresponde a la sección Credentials de la instancia n8n utilizada durante el desarrollo. Las conexiones Gmail, HubSpot y Slack fueron verificadas mediante operaciones reales durante las pruebas del proyecto. La captura identifica las credenciales, aunque no muestra por separado el estado interno de cada autorización.
 
-![Credenciales OAuth2 de Pipox en n8n](evidencias/credentials.png)
+![Credenciales OAuth2 de Pipox en n8n](evidencia/credentials.png)
 
 *Figura 1. Credenciales de HubSpot, Gmail y Slack configuradas en n8n.*
 
