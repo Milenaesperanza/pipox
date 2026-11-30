@@ -1,0 +1,394 @@
+{
+  "name": "Pipox - Feedback Registry",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "comentario_original"
+            },
+            {
+              "name": "categoria"
+            },
+            {
+              "name": "funcionalidad"
+            },
+            {
+              "name": "prioridad"
+            },
+            {
+              "name": "feedback_consolidado"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        -32
+      ],
+      "id": "ddaa78e5-a520-4674-ac82-6693b1a0fb0c",
+      "name": "01 - Recibir Datos del Feedback"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "db57ee94-8c15-4fd8-8704-b52eba0e88a6",
+              "leftValue": "={{ \n  !!$json.comentario_original?.trim() &&\n  !!$json.feedback_consolidado?.trim() &&\n  !!$json.funcionalidad?.trim() &&\n  ['BUG', 'FEATURE_REQUEST', 'UX_ISSUE', 'OTHER'].includes($json.categoria) &&\n  ['BAJA', 'MEDIA', 'ALTA'].includes($json.prioridad)\n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        208,
+        -32
+      ],
+      "id": "04fa7d82-0a61-4c16-8b16-6c9de50ffd4a",
+      "name": "02 - Validar Datos del Feedback"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0e3379f4-6704-46c0-8712-36395c04b12a",
+              "name": "fecha",
+              "value": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd HH:mm:ss') }}",
+              "type": "string"
+            },
+            {
+              "id": "e872ef53-753c-4f8b-9ccf-40edac106ae7",
+              "name": "estado",
+              "value": "RECIBIDO",
+              "type": "string"
+            },
+            {
+              "id": "c6482c1a-5c1a-4585-9941-ef1f6a6b9080",
+              "name": "feedback_consolidado",
+              "value": "={{ $json.feedback_consolidado }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "542d66f6-ee3d-4b5c-90ce-abca25358614",
+      "name": "03 - Preparar Datos del Registro"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1uKF_GtgfhOLZMYdH3H32gGiHpp1A6LMPBiMx0x5M05o",
+          "mode": "list",
+          "cachedResultName": "Pipox - Feedback de Usuarios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uKF_GtgfhOLZMYdH3H32gGiHpp1A6LMPBiMx0x5M05o/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "2026-11",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uKF_GtgfhOLZMYdH3H32gGiHpp1A6LMPBiMx0x5M05o/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $json.fecha }}",
+            "comentario_original": "={{ $json.comentario_original }}",
+            "categoria": "={{ $json.categoria }}",
+            "funcionalidad": "={{ $json.funcionalidad }}",
+            "prioridad": "={{ $json.prioridad }}",
+            "estado": "={{ $json.estado }}",
+            "feedback_consolidado": "={{ $json.feedback_consolidado }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "comentario_original",
+              "displayName": "comentario_original",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "funcionalidad",
+              "displayName": "funcionalidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "prioridad",
+              "displayName": "prioridad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "feedback_consolidado",
+              "displayName": "feedback_consolidado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -144
+      ],
+      "id": "d1ac51b7-8cb1-4663-bfd5-2b98a934efe5",
+      "name": "04 - Registrar Feedback",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kGGJ2oi5tvEYSOd0",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d5e392b-86f4-451a-b37f-1fde1dde2704",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "02b7d56f-6dd8-4ea8-9fd4-330249e665df",
+              "name": "data.estado",
+              "value": "RECIBIDO",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        912,
+        -288
+      ],
+      "id": "ec2a983f-18e0-4e42-b10f-6eebbbdff0b4",
+      "name": "05 - Confirmar Registro"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf56fbec-749c-4bf3-b2c1-e6992e685923",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "38b29862-1ed6-4192-8027-90849f259241",
+              "name": "message",
+              "value": "No se pudo confirmar el registro del feedback.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        912,
+        -64
+      ],
+      "id": "ee314546-1a09-4eac-b594-921db0305a06",
+      "name": "06 - Contingencia del Registro"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ba7bb1a2-66c5-4cc8-8e51-9cdc019be216",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "15a1ce15-0eb2-4ecf-8f05-ffbb2e7f72e1",
+              "name": "message",
+              "value": "Los datos del feedback son incompletos o inválidos.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        432,
+        96
+      ],
+      "id": "0f0efc9a-c2ba-4cb1-ab0c-581c73ea52e4",
+      "name": "07 - Datos inválidos"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "01 - Recibir Datos del Feedback": {
+      "main": [
+        [
+          {
+            "node": "02 - Validar Datos del Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 - Validar Datos del Feedback": {
+      "main": [
+        [
+          {
+            "node": "03 - Preparar Datos del Registro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "07 - Datos inválidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 - Preparar Datos del Registro": {
+      "main": [
+        [
+          {
+            "node": "04 - Registrar Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 - Registrar Feedback": {
+      "main": [
+        [
+          {
+            "node": "05 - Confirmar Registro",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "06 - Contingencia del Registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 30,
+    "availableInMCP": false
+  },
+  "versionId": "6c7e3eed-edbf-44ad-aa2a-c00924919a1e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "39ce53ed2068e025141d1a9dd86cfbdc2eeda82171a1888266b71a3b5a8fc1fe"
+  },
+  "nodeGroups": [],
+  "id": "q50CkYvtyXbTdCig",
+  "tags": []
+}
